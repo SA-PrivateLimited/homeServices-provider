@@ -25,7 +25,6 @@ const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
   const {t} = useTranslation();
   const {
     isDarkMode,
-    notifications,
     currentUser,
     getUserNotifications,
     markNotificationAsRead,

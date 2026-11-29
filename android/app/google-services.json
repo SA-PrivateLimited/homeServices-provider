@@ -31,6 +31,14 @@
           }
         },
         {
+          "client_id": "425944993130-okrpp2dg4o4c0n92no6r7souma6khk2j.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.akansho.customer",
+            "certificate_hash": "459bb4fe1474fb5866136a5fa744796efe5328cf"
+          }
+        },
+        {
           "client_id": "425944993130-r37j2d8h1ectl60qadbdi1rcc3r1rqvq.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
@@ -81,6 +89,14 @@
           "android_info": {
             "package_name": "com.akansho.partner",
             "certificate_hash": "55e1a950215f34cf734a820da431407db08627a0"
+          }
+        },
+        {
+          "client_id": "425944993130-bdjmju3a8qj4loifpo93b0t01j460v1p.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.akansho.partner",
+            "certificate_hash": "3e8d50432845baec5229c5ef295ef4b1f139befe"
           }
         },
         {

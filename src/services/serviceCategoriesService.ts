@@ -34,10 +34,6 @@ export interface ServiceCategory {
   updatedAt?: Date;
 }
 
-const COLLECTIONS = {
-  SERVICE_CATEGORIES: 'serviceCategories',
-};
-
 /**
  * Default service categories for home services
  */

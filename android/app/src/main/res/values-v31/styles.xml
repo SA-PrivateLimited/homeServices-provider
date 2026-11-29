@@ -8,5 +8,6 @@
         <item name="android:windowSplashScreenBackground">@color/splash_sky</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/boot_splash_icon_hidden</item>
         <item name="android:windowSplashScreenAnimationDuration">0</item>
+        <item name="splashScreenIconSize">108dp</item>
     </style>
 </resources>

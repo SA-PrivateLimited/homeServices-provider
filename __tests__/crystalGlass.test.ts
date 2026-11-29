@@ -1,3 +1,8 @@
+jest.mock('sapvt-ltd-app-packages', () => ({
+  Card: 'Card',
+  surfaceLiftStyle: () => ({}),
+}));
+
 import {mixColor, crystalFillColors} from '../src/components/CrystalSurface';
 
 describe('crystal glass color-mix (Partner web parity)', () => {

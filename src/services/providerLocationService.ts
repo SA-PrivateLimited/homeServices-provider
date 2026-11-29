@@ -10,7 +10,7 @@ import {
   updateMyProfile,
   updateProviderStatus,
 } from './api/providersApi';
-import {getUserId, isLoggedIn, requireSessionUser} from './session';
+import {isLoggedIn, requireSessionUser} from './session';
 
 export interface ProviderLocation {
   latitude: number;

@@ -65,9 +65,7 @@ const ProviderAddressInput: React.FC<ProviderAddressInputProps> = ({
     () => warmGeo?.districts || [],
   );
   const [showModal, setShowModal] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
   const [isDetecting, setIsDetecting] = useState(false);
-  const [isFetchingAddress, setIsFetchingAddress] = useState(false);
   const [loadingMeta, setLoadingMeta] = useState(() => !hasWarmGeographyMeta());
 
   useEffect(() => {
@@ -113,7 +111,6 @@ const ProviderAddressInput: React.FC<ProviderAddressInputProps> = ({
       return;
     }
 
-    setIsFetchingAddress(true);
     try {
       const geocodeData = await GeolocationService.geocodePincode(pincode);
       if (geocodeData.address) {
@@ -123,8 +120,6 @@ const ProviderAddressInput: React.FC<ProviderAddressInputProps> = ({
       }
     } catch (error) {
       console.error('Error fetching address:', error);
-    } finally {
-      setIsFetchingAddress(false);
     }
   };
 

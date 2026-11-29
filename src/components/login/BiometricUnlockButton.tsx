@@ -1,7 +1,7 @@
 import React from 'react';
 import {ActivityIndicator, Text, TouchableOpacity, View} from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
-import {loginFromWeb as web, WEB} from '../../fromWebCss/loginFromWeb.styles';
+import {loginFromWeb as web} from '../../fromWebCss/loginFromWeb.styles';
 import type {BiometryKind} from '../../services/biometricAuth';
 
 type Props = {
