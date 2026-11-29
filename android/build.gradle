@@ -5,17 +5,16 @@ buildscript {
         compileSdkVersion = 36
         targetSdkVersion = 36
         ndkVersion = "27.1.12297006"
-        // Keep 1.8.x line: RN 0.73 gradle-plugin ships kotlin-gradle-plugin 1.8.0; newer KGP breaks apply plugin.
-        kotlinVersion = "1.8.22"
+        kotlinVersion = "2.0.21"
     }
     repositories {
         google()
         mavenCentral()
     }
     dependencies {
-        classpath("com.android.tools.build:gradle:8.5.2")
+        classpath("com.android.tools.build:gradle")
         classpath("com.facebook.react:react-native-gradle-plugin")
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
         classpath("com.google.gms:google-services:4.4.0")
     }
 }
@@ -60,3 +59,5 @@ allprojects {
         maven { url "https://jitpack.io" }
     }
 }
+
+apply plugin: "com.facebook.react.rootproject"

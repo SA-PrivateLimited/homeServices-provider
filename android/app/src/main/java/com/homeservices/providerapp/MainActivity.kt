@@ -27,8 +27,9 @@ class MainActivity : ReactActivity() {
     activityRef = WeakReference(this)
     val splashScreen = installSplashScreen()
     splashScreen.setKeepOnScreenCondition { keepOnScreen }
-    // react-native-screens 3.35.0 throws if Android restores ScreenFragment.
-    // This version has no RNScreensFragmentFactory. The launch Intent is unchanged.
+    // ScreenFragment's empty constructor throws if Android restores fragments
+    // after process death. Passing null skips restoration. The launch Intent
+    // is unchanged, so deep links still work.
     super.onCreate(null)
     // setOnExitAnimationListener inflates splash_screen_view.xml, whose icon
     // size is ?attr/splashScreenIconSize. That attribute is set on AppTheme.
@@ -71,12 +72,8 @@ class MainActivity : ReactActivity() {
 
   override fun createReactActivityDelegate(): ReactActivityDelegate =
       object : DefaultReactActivityDelegate(this, mainComponentName, fabricEnabled) {
-        override fun createRootView(): ReactRootView {
-          return super.createRootView().apply { setBackgroundColor(SPLASH_SKY) }
-        }
-
-        override fun createRootView(bundle: Bundle?): ReactRootView {
-          return super.createRootView(bundle).apply { setBackgroundColor(SPLASH_SKY) }
+        override fun createRootView(): ReactRootView? {
+          return super.createRootView()?.apply { setBackgroundColor(SPLASH_SKY) }
         }
       }
 

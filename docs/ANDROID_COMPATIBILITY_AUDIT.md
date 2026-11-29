@@ -4,6 +4,30 @@ Package `com.akansho.partner`. Native namespace `com.homeservices.providerapp`. 
 
 This is the Partner app, inspected on its own. It is not a copy of the customer app's configuration.
 
+## Current build (16 KB launch passes)
+
+React Native is **0.77.3** (React 18.3.1). That is the first stable line whose published Hermes and React Android binaries are aligned for 16 KB pages. The app stays on the old architecture. Gradle is 8.10.2. The React Native plugin catalog supplies Android Gradle Plugin 8.7.2 and Kotlin 2.0.21. NDK for locally compiled code is 27.1.12297006. `minSdk` 24, `compileSdk` and `targetSdk` 36. The OneSignal dependency pin still holds Kotlin, OkHttp, and Okio to versions this app can compile.
+
+Native libraries that no longer compiled against 0.77 were moved to versions that do, and that keep the Android 11 `removeLast` fix:
+
+- `react-native-screens` 4.10.0. Its `ScreenStack` already uses `removeAt(lastIndex)` instead of `ArrayList.removeLast()`.
+- `react-native-safe-area-context` 5.1.0
+- `react-native-svg` 15.11.2
+- `@react-native-community/cli` 15.0.1, required by the 0.77 release bundle task
+
+Job-card PDFs stay on `react-native-html-to-pdf`. Keychain still uses RSA storage, with Conceal removed.
+
+| Check | Result |
+|---|---|
+| versionName / versionCode | 1.0.12 / 13 |
+| ELF alignment | Pass. Every arm64-v8a and x86_64 `.so` in the release APK has `PT_LOAD` alignment of at least 16384. 20 libraries, 0 failures. |
+| Zip alignment | Pass. `zipalign -c -P 16 -v 4` on the release APK. |
+| 16 KB launch | Pass. Emulator `Medium_Phone_API_36.1`, API 36, `getconf PAGE_SIZE` 16384. `pageSizeCompat=0`. Two cold starts left `com.akansho.partner` running. Logcat showed `Running "HomeServicesProvider"`. No `FATAL`, `InflateException`, or `removeLast`. |
+| Android 11 | Pass. Emulator `Api30_compat`, SDK 30, `PAGE_SIZE` 4096. Two cold starts stayed up. JavaScript started. No splash `InflateException` and no `removeLast`. |
+| Uploaded | No |
+
+Sections below record the earlier React Native 0.73.2 investigation. The release table in section G describes that earlier build. This section is the one to ship.
+
 ## A. Original findings
 
 Play Console, production partner 1, version 1.0.10 (version code 11), target SDK 35:
@@ -205,4 +229,4 @@ ELF `PT_LOAD` alignment was read from the release APK. `zipalign -c -P 16` from 
 | 16 KB launch | Fail. Package installed and was left disabled (`pageSizeCompat=4`). |
 | Uploaded | No |
 
-Do not ship this AAB as a 16 KB fix. It removes the Pdfium and Conceal libraries Play named, marks optional hardware correctly, and supplies the splash dimension Android 11 was missing. The remaining 16 KB blocker is an upgrade to a React Native release that publishes 16 KB-aligned binaries (0.77 or newer), followed by a repeat of the ELF check and a launch on Android 11 and on a 16 KB image.
+The table above is the React Native 0.73.2 build (1.0.11 / 12). It is not the build to ship. The 16 KB launch is fixed on 1.0.12 / 13, recorded at the top of this file.
