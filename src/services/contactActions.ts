@@ -2,7 +2,7 @@
  * One-tap customer contact / navigation helpers
  */
 
-import {Linking, Platform} from 'react-native';
+import {Linking} from 'react-native';
 
 export function digitsOnlyPhone(phone?: string | null): string {
   return String(phone || '').replace(/\D/g, '');

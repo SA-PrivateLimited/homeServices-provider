@@ -3,7 +3,7 @@
  * Distance is used only when both sides have real coordinates.
  */
 
-import type {PartnerLocation, PublicPartner} from './partnerPrivacy';
+import type {PublicPartner} from './partnerPrivacy';
 
 export type RankOrigin = {
   district?: string;

@@ -1,5 +1,5 @@
 import React, {useCallback, useEffect, useState} from 'react';
-import {PermissionsAndroid, Platform, StyleSheet, Text, View} from 'react-native';
+import {PermissionsAndroid, Platform, StyleSheet, Text} from 'react-native';
 import messaging from '@react-native-firebase/messaging';
 import {Button} from 'sapvt-ltd-app-packages';
 import notificationService from '../services/notificationService';

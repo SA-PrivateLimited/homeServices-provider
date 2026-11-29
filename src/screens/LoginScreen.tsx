@@ -179,29 +179,6 @@ const LoginScreen: React.FC<LoginScreenProps> = ({navigation}) => {
   const fullPhone = () =>
     INDIA_DIAL_CODE + localTenDigits(phoneNumber);
 
-  const applyOtpFromResponse = (result: {
-    otp?: string;
-    expiresAt?: string;
-    expiresInSeconds?: number;
-    phoneNumber?: string;
-  }) => {
-    if (!result?.otp) {
-      setOtpBanner(null);
-      setOtpSecondsLeft(0);
-      return;
-    }
-    const expiresAt = result.expiresAt
-      ? Date.parse(result.expiresAt)
-      : Date.now() + (result.expiresInSeconds || 300) * 1000;
-    setOtpBanner({
-      otp: result.otp,
-      phone: result.phoneNumber || fullPhone(),
-      expiresAt,
-    });
-    setOtpSecondsLeft(Math.max(0, Math.ceil((expiresAt - Date.now()) / 1000)));
-    setOtp(result.otp);
-  };
-
   useEffect(() => {
     if (step !== 'otp' || !firebasePhone.autoVerified) return;
     setNewPin('');
